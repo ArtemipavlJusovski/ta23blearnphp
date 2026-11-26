@@ -54,7 +54,7 @@
         <?php if (auth()): ?>
           <div class="dropdown">
             <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-              <?=auth()->email?>
+              <?=htmlspecialchars(auth()->email, ENT_QUOTES, 'UTF-8')?>
             </button>
             <ul class="dropdown-menu">
               <li><a class="dropdown-item" href="/logout">Logout</a></li>
@@ -74,6 +74,7 @@
       <a class="nav-item nav-link link-body-emphasis" href="#">Technology</a>
       <a class="nav-item nav-link link-body-emphasis" href="/form">Form</a>
       <a class="nav-item nav-link link-body-emphasis" href="/posts">Posts</a>
+      <?php if (auth()): ?><a class="nav-item nav-link link-body-emphasis" href="/users">Users</a><?php endif; ?>
       <a class="nav-item nav-link link-body-emphasis" href="#">Business</a>
       <a class="nav-item nav-link link-body-emphasis" href="#">Politics</a>
       <a class="nav-item nav-link link-body-emphasis" href="#">Opinion</a>
